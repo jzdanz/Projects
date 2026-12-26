@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign all = site.projects | sort: "order" -%}
+<section class="intro band">
+  <h1>{{ site.headline }}</h1>
+  <p class="lead">{{ site.intro }}</p>
+</section>
+<section class="work band" id="work" aria-label="Work">
+  {% for p in all %}<a class="card" href="{{ p.url | relative_url }}">
+    <img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+    <h2>{{ p.title }}</h2>
+    <p>{{ p.summary }}</p>
+    {% if p.sample %}<p class="sample">Sample project, to be replaced</p>{% endif %}
+  </a>{% endfor %}
+</section>
+<section class="about band" id="about">
+  <h2>About</h2>
+  <p>{{ site.about }}</p>
+</section>
