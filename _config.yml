@@ -4,7 +4,7 @@ headline: Design projects by Jonah
 intro: "[One or two sentences: what you study, what you design, what you are looking for.]"
 about: "[A short paragraph about you: school, focus, tools you use.]"
 
-linkedin: ""   # full address of your LinkedIn profile
+linkedin: https://www.linkedin.com/in/jonahdaniel
 github: https://github.com/jzdanz
 email: ""      # shown publicly if you fill it in
 resume: ""     # e.g. /assets/resume.pdf
