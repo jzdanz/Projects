@@ -6,7 +6,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.summary }}</p>
   </header>
-  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}">{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><a class="zoom" href="{{ page.cover | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></a>{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="detail band">
     <dl>
       {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
@@ -18,9 +18,48 @@ layout: default
     <div class="prose">{{ content }}</div>
   </div>
   {% if page.gallery %}<div class="gallery band">
-    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><a class="zoom" href="{{ g.image | relative_url }}"><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
   </div>{% endif %}
   {% assign all = site.projects | sort: "order" %}{% assign next = all[0] %}{% assign found = false -%}
   {% for p in all %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor -%}
   {% if next.url != page.url %}<a class="next band" href="{{ next.url | relative_url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>{% endif %}
 </article>
+<dialog class="viewer" aria-label="Enlarged image">
+  <p><button type="button" class="zoomer" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button> <button type="button" class="closer" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></p>
+  <div><img src="data:," alt="" draggable="false"></div>
+</dialog>
+<script>
+{
+  // Click an image to see it large. Only the corner button zooms further, to twice that size.
+  const box = document.querySelector('.viewer'), pane = box.querySelector('div'), big = box.querySelector('img');
+  const zoomer = box.querySelector('.zoomer');
+  const setZoom = on => {
+    if (on) {
+      const w = Math.min(big.clientWidth, big.clientHeight * big.naturalWidth / big.naturalHeight);
+      big.style.width = 2 * w + 'px';
+    } else big.style.width = '';
+    box.classList.toggle('full', on);
+    zoomer.title = on ? 'Zoom out' : 'Zoom in';
+    zoomer.setAttribute('aria-label', zoomer.title);
+    pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, (pane.scrollHeight - pane.clientHeight) / 2);
+  };
+  for (const a of document.querySelectorAll('a.zoom')) a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
+    e.preventDefault();
+    big.src = a.href; big.alt = a.firstElementChild.alt;
+    box.showModal(); setZoom(false);
+  });
+  zoomer.addEventListener('click', () => setZoom(!box.classList.contains('full')));
+  box.querySelector('.closer').addEventListener('click', () => box.close());
+  // Drag to move around a zoomed image with a mouse.
+  let from = null, moved = false;
+  pane.addEventListener('mousedown', e => { from = [e.clientX, e.clientY, pane.scrollLeft, pane.scrollTop]; moved = false; });
+  addEventListener('mousemove', e => {
+    if (!from) return;
+    if (Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 4) moved = true;
+    pane.scrollTo(from[2] - e.clientX + from[0], from[3] - e.clientY + from[1]);
+  });
+  addEventListener('mouseup', () => { from = null; });
+  pane.addEventListener('click', e => { if (!moved && e.target === pane) box.close(); });
+}
+</script>

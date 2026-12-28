@@ -8,7 +8,7 @@ layout: default
 </section>
 <section class="work band" id="work" aria-label="Work">
   {% for p in all %}<a class="card{% if p.wide %} wide{% endif %}" href="{{ p.url | relative_url }}">
-    {% if p.cover %}<img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+    {% if p.cover %}<img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | escape }}"{% if p.cover_background %} style="object-fit:contain;background:{{ p.cover_background }}"{% endif %}{% unless forloop.first %} loading="lazy"{% endunless %}>
     {% else %}<div class="blank" aria-hidden="true">{{ p.title }}</div>{% endif %}
     <h2>{{ p.title }}</h2>
     <p>{{ p.summary }}</p>
