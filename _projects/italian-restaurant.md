@@ -16,8 +16,7 @@ gallery:
     caption: "Depicts the open box, a 1/12 scale replica of a dining area in the restaurant, with models inside."
   - image: /assets/images/restaurant-flatware.jpg
     alt: "Yellow paper fork and knife slotted into a curved yellow plate"
-    title: "Flatware Slotted Into Tableware"
-    caption: "Depicts the fork, which has a detachable knife, slotted into the plate, which mimics an upside down vaulted arch. Both models are made out of paper."
+    caption: "Flatware slotted into tableware. The fork has a detachable knife, and the plate mimics an upside down vaulted arch. Both are made from paper with the fork slotting into the plate."
   - image: /assets/images/restaurant-chair.jpg
     alt: "Dark red paper chair slotted into a table with arched legs"
     title: "Chair Slotted Into Table"
