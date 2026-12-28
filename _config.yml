@@ -1,0 +1,22 @@
+# Site settings. Leave a value as "" to hide it on the site.
+title: Jonah Daniel
+headline: Design projects by Jonah Daniel
+intro: "Architecture and object design, from hand drawings and paper models to full-size builds."
+about: ""      # a short paragraph about you: school, focus, what you are looking for
+
+linkedin: https://www.linkedin.com/in/jonahdaniel
+github: https://github.com/jzdanz
+email: ""      # shown publicly if you fill it in
+resume: ""     # e.g. /assets/resume.pdf
+
+url: https://jzdanz.github.io
+baseurl: /Projects
+
+collections:
+  projects:
+    output: true
+    permalink: /work/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

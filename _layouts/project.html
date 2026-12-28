@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article>
+  <header class="intro band{% unless page.cover %} plain{% endunless %}">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+  </header>
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></figure>{% endif %}
+  <div class="detail band">
+    <dl>
+      {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
+      {% if page.role %}<div><dt>My role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.course %}<div><dt>Made for</dt><dd>{{ page.course }}</dd></div>{% endif %}
+      {% if page.skills %}<div><dt>Skills</dt><dd>{{ page.skills | join: ", " }}</dd></div>{% endif %}
+      {% if page.link %}<div><dt>Link</dt><dd><a href="{{ page.link }}">{{ page.link_text | default: "View the project" }}</a></dd></div>{% endif %}
+    </dl>
+    <div class="prose">{{ content }}</div>
+  </div>
+  {% if page.gallery %}<div class="gallery band">
+    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+  </div>{% endif %}
+  {% assign all = site.projects | sort: "order" %}{% assign next = all[0] %}{% assign found = false -%}
+  {% for p in all %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor -%}
+  {% if next.url != page.url %}<a class="next band" href="{{ next.url | relative_url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>{% endif %}
+</article>
