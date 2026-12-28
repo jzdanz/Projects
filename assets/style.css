@@ -40,7 +40,8 @@ dt{color:var(--soft);font-size:15px}
 .prose>*+*{margin-top:1em}.prose h2{margin-top:1.6em}.prose h2:first-child{margin-top:0}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(20px,3vw,40px);padding-bottom:clamp(56px,8vw,110px)}
 .gallery{align-items:start}.gallery img{border:1px solid var(--line)}
-figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+figcaption strong{display:block;color:var(--ink);font-weight:500}
+figcaption{max-width:66ch;color:var(--soft);font-size:15px;margin-top:8px}
 .next{display:block;border-top:1px solid var(--line);padding-block:40px;text-decoration:none}
 .next span{display:block;color:var(--soft)}
 .next strong{font-size:clamp(28px,3vw,40px);line-height:1.15}

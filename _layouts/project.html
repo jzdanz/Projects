@@ -4,9 +4,8 @@ layout: default
 <article>
   <header class="intro band{% unless page.cover %} plain{% endunless %}">
     <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.summary }}</p>
   </header>
-  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></figure>{% endif %}
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"><figcaption><strong>{{ page.cover_title }}</strong>{% if page.cover_caption %} {{ page.cover_caption }}{% endif %}</figcaption></figure>{% endif %}
   <div class="detail band">
     <dl>
       {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
@@ -18,7 +17,7 @@ layout: default
     <div class="prose">{{ content }}</div>
   </div>
   {% if page.gallery %}<div class="gallery band">
-    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy"><figcaption><strong>{{ g.title }}</strong>{% if g.caption %} {{ g.caption }}{% endif %}</figcaption></figure>{% endfor %}
   </div>{% endif %}
   {% assign all = site.projects | sort: "order" %}{% assign next = all[0] %}{% assign found = false -%}
   {% for p in all %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor -%}

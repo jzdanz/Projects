@@ -1,7 +1,7 @@
 # Site settings. Leave a value as "" to hide it on the site.
 title: Jonah Daniel
 headline: Design projects by Jonah Daniel
-intro: "Architecture and object design, from hand drawings and paper models to full-size builds."
+intro: ""      # optional line under the headline
 about: ""      # a short paragraph about you: school, focus, what you are looking for
 
 linkedin: https://www.linkedin.com/in/jonahdaniel
@@ -20,3 +20,8 @@ defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+
+# Keep punctuation exactly as typed
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }

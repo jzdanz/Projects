@@ -1,33 +1,36 @@
 ---
 title: Model of Italian Restaurant
-summary: "A restaurant designed from the plate up: tableware, furniture, a room and the building around them."
 order: 1
 wide: true
 cover: /assets/images/restaurant-still-life.jpg
 cover_alt: "Still life of a dark red paper table and split chair with yellow tableware and scattered lentils on warm colored paper"
+cover_title: "Still Life"
+cover_caption: "Depicts the model chair, which split into two parts, the table, flatware, and tableware in a still life environment with Italian lentils and background colors taken from the color palette."
 date_text: May 2026 – Jul 2026
-skills: [Architecture, Architectural Drawings, Rhino 3D]
+skills: [Architecture, Architectural Drawings, 3D Modeling, Rhino 3D, Modeling]
 gallery:
   - image: /assets/images/restaurant-box.jpg
     alt: "Open box with a green tapered roof and a small dining scene inside"
-    caption: "Open box with models inside. A 1/12 scale replica of a dining area in the restaurant."
+    title: "Open Box with Models Inside"
+    caption: "Depicts the open box, a 1/12 scale replica of a dining area in the restaurant, with models inside."
   - image: /assets/images/restaurant-flatware.jpg
     alt: "Yellow paper fork and knife slotted into a curved yellow plate"
-    caption: "Flatware slotted into tableware. The fork has a detachable knife, and the plate mimics an upside down vaulted arch. Both are made of paper."
+    title: "Flatware Slotted Into Tableware"
+    caption: "Depicts the fork, which has a detachable knife, slotted into the plate, which mimics an upside down vaulted arch. Both models are made out of paper."
   - image: /assets/images/restaurant-chair.jpg
     alt: "Dark red paper chair slotted into a table with arched legs"
-    caption: "Chair slotted into table. The two-piece paper chair is modeled after a vaulted arch."
+    title: "Chair Slotted Into Table"
+    caption: "Depicts the two piece chair made of paper slotted into the table, modeled after a vaulted arch."
   - image: /assets/images/restaurant-cutlery-drawing.jpg
     alt: "Line drawing of the fork and knife from the side and from above"
-    caption: "Drawing of fork and knife."
+    title: "Drawing of Fork/Knife"
   - image: /assets/images/restaurant-plan.jpg
     alt: "Floor plan of the restaurant"
-    caption: "Plan view of the restaurant."
+    title: "Plan View of Restaurant"
   - image: /assets/images/restaurant-section.jpg
     alt: "Section drawing of the restaurant among trees"
-    caption: "Section view, including the surrounding park."
+    title: "Section View Drawing of Restaurant"
+    caption: "Includes surrounding environment located in a park."
 ---
 
-Explored traditional Italian culture through its cuisine, developing a color palette and still lifes along with models of flatware, tableware, and furniture through precedents of Italian architecture and artists.
-
-Culminated with a box that represented a room of the restaurant, fitting a general model of the restaurant plus the flatware, tableware, and furniture. Plan, section, and site plan drawings were made using Rhino 3D.
+Explored traditional Italian culture through its cuisine, developing a color pallet and still life's along with models of flatware, tableware, and furniture through precedents of Italian architecture and artists. Culminated with a box that represented a room of the restaurant fitting a general model of the restaurant plus the flatware, tableware, and furniture. Plan, section, and site plan drawings were made using Rhino 3D.
