@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.collection == "projects" %}{% assign desc = page.content | strip_html | strip_newlines | truncate: 200 %}{% else %}{% assign desc = site.intro | replace: "...", " " | prepend: site.headline %}{% endif %}{% assign card = page.cover | default: page.image -%}
+{% if page.collection == "projects" %}{% assign desc = page.summary %}{% else %}{% assign desc = site.intro | replace: "...", " " | prepend: site.headline %}{% endif %}{% assign card = page.cover | default: page.image -%}
 <title>{% if page.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }} | {{ site.headline | escape }}{% endif %}</title>
 <meta name="description" content="{{ desc | escape }}">
 <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }} | {{ site.headline | escape }}{% endif %}">

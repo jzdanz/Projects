@@ -1,5 +1,6 @@
 ---
 title: Model of Italian Restaurant
+summary: "A restaurant designed to revitalize a historically significant park, with tableware, furniture, architectural drawings, and a model."
 order: 1
 wide: true
 cover: /assets/images/restaurant-still-life.jpg

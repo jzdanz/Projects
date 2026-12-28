@@ -11,6 +11,7 @@ layout: default
     {% if p.cover %}<img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
     {% else %}<div class="blank" aria-hidden="true">{{ p.title }}</div>{% endif %}
     <h2>{{ p.title }}</h2>
+    {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
   </a>{% endfor %}
 </section>
 {% if site.about != "" %}<section class="about band" id="about">

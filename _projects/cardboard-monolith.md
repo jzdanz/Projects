@@ -1,5 +1,6 @@
 ---
 title: Cardboard Monolith
+summary: "A 6-foot cardboard sculpture scaled up from an initial 6-inch model."
 order: 4
 cover: /assets/images/monolith-full-2.jpg
 cover_tall: true   # portrait photo, keep it from filling the screen

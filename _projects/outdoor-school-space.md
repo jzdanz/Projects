@@ -1,5 +1,6 @@
 ---
 title: Design of Outdoor Elementary School Space
+summary: "An outdoor learning and play space exploring themes of spatial organization and sustainability, developed from collage to line drawings to a final model."
 order: 2
 wide: true
 cover: /assets/images/school-model.jpg
