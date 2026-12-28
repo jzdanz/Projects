@@ -20,8 +20,3 @@ defaults:
   - scope: { path: "", type: projects }
     values: { layout: project }
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
-
-# Keep punctuation exactly as typed
-kramdown:
-  smart_quotes: ["apos", "apos", "quot", "quot"]
-  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }

@@ -20,7 +20,9 @@ gallery:
     caption: "Full-size monolith with the 6-inch one sitting on it."
   - image: /assets/images/monolith-full-1.jpg
     alt: "Back of the cardboard sculpture in a workshop"
-    title: "Full Sized Monolith"
+    caption: "Full-size monolith from behind."
 ---
 
 Designed a 6-inch monolith out of wood and other materials, then redesigned and built it full scale (6 feet tall) out of cardboard with power tools, which involved considering structural stability components inside the sculpture.
+
+The small version is made from repurposed materials such as wood, cork, and rubber.

@@ -7,24 +7,26 @@ cover: /assets/images/school-model.jpg
 cover_alt: "Site model seen from above, with slatted wooden shelters, benches, planting and dried plants on a clay base"
 cover_caption: "Final site model, made from clay, wooden sticks, dried plants, and ground foam."
 date_text: Jan 2026 – May 2026
-skills: [Architecture, Architectural Drawings, Modeling]
+skills: [Architecture, Architectural Drawings]
 gallery:
   - image: /assets/images/school-collage.jpg
     alt: "Collage of children playing in snow on one side and gardening on the other, divided by a tree with a round green door"
-    title: "Collage"
+    caption: "Collage."
   - image: /assets/images/school-lines.jpg
     alt: "Three star-like shapes hatched with fine lines over a site grid"
-    title: "Line Drawing"
+    caption: "Line drawing."
   - image: /assets/images/school-relief.jpg
     alt: "Paper strips standing up from a pencil drawing of the site"
-    title: "Relief of Site"
+    caption: "Relief of the site."
   - image: /assets/images/school-plan.jpg
     alt: "Pencil site plan with shelters, planting and play areas"
-    title: "Drawing - Plan View"
+    caption: "Plan view."
   - image: /assets/images/school-section.jpg
     alt: "Long pencil section through the site with trees and climbing structures"
-    title: "Drawing - Section View"
+    caption: "Section view."
     wide: true
 ---
 
-Designed a model with section and plan view drawings representing an outdoor environment for play and learning. Started with research on the topic, framed a collage around it, and drew line drawings on the site at different scales before elevating the drawing from the paper into preliminary models.
+Designed a model with section and plan view drawings representing an outdoor environment for play and learning.
+
+Started with research on the topic, framed a collage around it, and drew line drawings on the site at different scales before elevating the drawing from the paper into preliminary models. The final site model is made from clay, wooden sticks, dried plants, and ground foam.
