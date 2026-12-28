@@ -3,9 +3,10 @@ title: Model of Italian Restaurant
 summary: "A restaurant designed to revitalize a historically significant park, with tableware, furniture, architectural drawings, and a model."
 order: 1
 wide: true
-cover: /assets/images/restaurant-plan-color.jpg
+cover: /assets/images/restaurant-plan-color.png
+cover_background: "#e5e6da"   # fills the space beside the sheet on the home page
 cover_alt: "Floor plan of the restaurant on a light green background"
-cover_caption: "Plan view of the restaurant, with color added behind the original line drawing."
+cover_caption: "Plan view of the restaurant, with color added to the original drawing."
 date_text: May 2026 – Jul 2026
 skills: [Architecture, Architectural Drawings, Rhino 3D]
 gallery:

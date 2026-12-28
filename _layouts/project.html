@@ -25,24 +25,40 @@ layout: default
   {% if next.url != page.url %}<a class="next band" href="{{ next.url | relative_url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>{% endif %}
 </article>
 <dialog class="viewer" aria-label="Enlarged image">
-  <button type="button">Close</button>
-  <div><img src="data:," alt=""></div>
+  <p><button type="button" class="zoomer">Zoom in</button> <button type="button" class="closer">Close</button></p>
+  <div><img src="data:," alt="" draggable="false"></div>
 </dialog>
 <script>
 {
-  // Click an image to see it large; click again to switch between fitted and full size.
-  const box = document.querySelector('.viewer'), big = box.querySelector('img');
+  // Click an image to see it large. Only the corner button zooms further, to twice that size.
+  const box = document.querySelector('.viewer'), pane = box.querySelector('div'), big = box.querySelector('img');
+  const zoomer = box.querySelector('.zoomer');
+  const setZoom = on => {
+    if (on) {
+      const w = Math.min(big.clientWidth, big.clientHeight * big.naturalWidth / big.naturalHeight);
+      big.style.width = 2 * w + 'px';
+    } else big.style.width = '';
+    box.classList.toggle('full', on);
+    zoomer.textContent = on ? 'Zoom out' : 'Zoom in';
+    pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, (pane.scrollHeight - pane.clientHeight) / 2);
+  };
   for (const a of document.querySelectorAll('a.zoom')) a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
     e.preventDefault();
     big.src = a.href; big.alt = a.firstElementChild.alt;
-    box.classList.remove('full'); box.showModal();
+    box.showModal(); setZoom(false);
   });
-  big.addEventListener('click', e => {
-    const x = e.offsetX / big.clientWidth, y = e.offsetY / big.clientHeight, pane = big.parentElement;
-    if (box.classList.toggle('full')) pane.scrollTo(x * big.clientWidth - pane.clientWidth / 2, y * big.clientHeight - pane.clientHeight / 2);
+  zoomer.addEventListener('click', () => setZoom(!box.classList.contains('full')));
+  box.querySelector('.closer').addEventListener('click', () => box.close());
+  // Drag to move around a zoomed image with a mouse.
+  let from = null, moved = false;
+  pane.addEventListener('mousedown', e => { from = [e.clientX, e.clientY, pane.scrollLeft, pane.scrollTop]; moved = false; });
+  addEventListener('mousemove', e => {
+    if (!from) return;
+    if (Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 4) moved = true;
+    pane.scrollTo(from[2] - e.clientX + from[0], from[3] - e.clientY + from[1]);
   });
-  box.querySelector('button').addEventListener('click', () => box.close());
-  box.addEventListener('click', e => { if (e.target !== big) box.close(); });
+  addEventListener('mouseup', () => { from = null; });
+  pane.addEventListener('click', e => { if (!moved && e.target === pane) box.close(); });
 }
 </script>
