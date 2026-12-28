@@ -1,10 +1,11 @@
 ---
 title: Design of Outdoor Elementary School Space
-summary: "An outdoor environment for play and learning, taken from collage to line drawing to model."
+summary: "An outdoor learning and play space exploring themes of spatial organization and sustainability, developed from collage to line drawings to a final model."
 order: 2
 wide: true
 cover: /assets/images/school-model.jpg
 cover_alt: "Site model seen from above, with slatted wooden shelters, benches, planting and dried plants on a clay base"
+cover_caption: "Final site model, made from clay, wooden sticks, dried plants, and ground foam."
 date_text: Jan 2026 – May 2026
 skills: [Architecture, Architectural Drawings]
 gallery:

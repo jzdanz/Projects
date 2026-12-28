@@ -1,22 +1,23 @@
 ---
 title: Cardboard Monolith
-summary: "A 6-inch sculpture in wood, cork and rubber, rebuilt 6 feet tall in cardboard."
+summary: "A 6-foot cardboard sculpture scaled up from an initial 6-inch model."
 order: 4
 cover: /assets/images/monolith-full-2.jpg
 cover_tall: true   # portrait photo, keep it from filling the screen
 cover_alt: "Six foot cardboard sculpture of stacked cylinders, arches and wedges in an empty studio"
+cover_caption: "Full-size, 6-foot tall, cardboard monolith."
 date_text: Aug 2025 – Oct 2025
 skills: [Woodworking, Modeling]
 gallery:
-  - image: /assets/images/monolith-small-1.jpg
-    alt: "Small wooden sculpture with a cork on top and red and green wedges"
-    caption: "6-inch monolith."
   - image: /assets/images/monolith-small-2.jpg
-    alt: "The small wooden sculpture from the other side"
-    caption: "6-inch monolith, other side."
+    alt: "Small wooden sculpture with a cork on top, an arch at the base and red and green wedges"
+    caption: "6-inch monolith."
+  - image: /assets/images/monolith-small-1.jpg
+    alt: "The small wooden sculpture from behind, with a slanted plank across it"
+    caption: "6-inch monolith from behind."
   - image: /assets/images/monolith-both.jpg
     alt: "Full size cardboard sculpture holding the small wooden one in a notch"
-    caption: "Full-size monolith with the 6-inch one sitting in it."
+    caption: "Full-size monolith with the 6-inch one sitting on it."
   - image: /assets/images/monolith-full-1.jpg
     alt: "Back of the cardboard sculpture in a workshop"
     caption: "Full-size monolith from behind."

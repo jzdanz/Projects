@@ -1,10 +1,11 @@
 ---
 title: Model of Italian Restaurant
-summary: "A restaurant designed from the plate up: tableware, furniture, a room and the building around them."
+summary: "A restaurant designed to revitalize a historically significant park, with tableware, furniture, architectural drawings, and a model."
 order: 1
 wide: true
 cover: /assets/images/restaurant-still-life.jpg
 cover_alt: "Still life of a dark red paper table and split chair with yellow tableware and scattered lentils on warm colored paper"
+cover_caption: "Still life of the model chair, table, flatware, and tableware with Italian lentils. The chair sections into two parts, and the background colors come from the project's color palette centered around traditional Italian colors."
 date_text: May 2026 – Jul 2026
 skills: [Architecture, Architectural Drawings, Rhino 3D]
 gallery:
@@ -13,7 +14,7 @@ gallery:
     caption: "Open box with models inside. A 1/12 scale replica of a dining area in the restaurant."
   - image: /assets/images/restaurant-flatware.jpg
     alt: "Yellow paper fork and knife slotted into a curved yellow plate"
-    caption: "Flatware slotted into tableware. The fork has a detachable knife, and the plate mimics an upside down vaulted arch. Both are made of paper."
+    caption: "Flatware slotted into tableware. The fork has a detachable knife, and the plate mimics an upside down vaulted arch. Both are made from paper with the fork slotting into the plate."
   - image: /assets/images/restaurant-chair.jpg
     alt: "Dark red paper chair slotted into a table with arched legs"
     caption: "Chair slotted into table. The two-piece paper chair is modeled after a vaulted arch."

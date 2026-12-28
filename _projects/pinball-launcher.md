@@ -1,6 +1,6 @@
 ---
 title: Pinball Launcher
-summary: "A launcher built from scratch to send a rubber duck over a 4 foot wall and into a bucket."
+summary: "A launcher built to send a rubber duck over a 4-foot wall and into a bucket."
 order: 3
 date_text: Oct 2025 – Dec 2025
 skills: [SOLIDWORKS, 3D Printing]
