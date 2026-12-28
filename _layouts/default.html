@@ -20,7 +20,8 @@
   <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   <nav aria-label="Main">
     <a href="{{ '/' | relative_url }}#work">Work</a>
-    <a href="{{ '/' | relative_url }}#about">About</a>
+    {% if site.about != "" %}<a href="{{ '/' | relative_url }}#about">About</a>{% endif %}
+    <a href="#contact">Contact</a>
     {% if site.resume != "" %}<a href="{{ site.resume | relative_url }}">Resume</a>{% endif %}
   </nav>
 </header>

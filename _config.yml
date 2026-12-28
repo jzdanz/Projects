@@ -1,8 +1,8 @@
 # Site settings. Leave a value as "" to hide it on the site.
-title: Jonah
-headline: Design projects by Jonah
-intro: "[One or two sentences: what you study, what you design, what you are looking for.]"
-about: "[A short paragraph about you: school, focus, tools you use.]"
+title: Jonah Daniel
+headline: Design projects by Jonah Daniel
+intro: "Architecture and object design, from hand drawings and paper models to full-size builds."
+about: ""      # a short paragraph about you: school, focus, what you are looking for
 
 linkedin: https://www.linkedin.com/in/jonahdaniel
 github: https://github.com/jzdanz
