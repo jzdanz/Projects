@@ -25,7 +25,7 @@ layout: default
   {% if next.url != page.url %}<a class="next band" href="{{ next.url | relative_url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>{% endif %}
 </article>
 <dialog class="viewer" aria-label="Enlarged image">
-  <p><button type="button" class="zoomer">Zoom in</button> <button type="button" class="closer">Close</button></p>
+  <p><button type="button" class="zoomer" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6"/><path class="plus" d="M10.5 7.5v6"/></svg></button> <button type="button" class="closer" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></p>
   <div><img src="data:," alt="" draggable="false"></div>
 </dialog>
 <script>
@@ -39,7 +39,8 @@ layout: default
       big.style.width = 2 * w + 'px';
     } else big.style.width = '';
     box.classList.toggle('full', on);
-    zoomer.textContent = on ? 'Zoom out' : 'Zoom in';
+    zoomer.title = on ? 'Zoom out' : 'Zoom in';
+    zoomer.setAttribute('aria-label', zoomer.title);
     pane.scrollTo((pane.scrollWidth - pane.clientWidth) / 2, (pane.scrollHeight - pane.clientHeight) / 2);
   };
   for (const a of document.querySelectorAll('a.zoom')) a.addEventListener('click', e => {
