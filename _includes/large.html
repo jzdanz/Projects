@@ -1,0 +1,4 @@
+{%- comment -%} Sets "large" to the file opened when an image is clicked: the one with the same name in assets/images/large, if there is one. {%- endcomment -%}
+{%- assign large = include.image | replace: "/assets/images/", "/assets/images/large/" -%}
+{%- assign file = site.static_files | where: "path", large | first -%}
+{%- unless file %}{% assign large = include.image %}{% endunless -%}

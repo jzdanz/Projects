@@ -3,7 +3,7 @@ title: Model of Italian Restaurant
 summary: "A restaurant designed to revitalize a historically significant park, with tableware, furniture, architectural drawings, and a model."
 order: 1
 wide: true
-cover: /assets/images/restaurant-plan-color.png
+cover: /assets/images/restaurant-plan-color.svg
 cover_background: "#e5e6da"   # fills the space beside the sheet on the home page
 cover_alt: "Floor plan of the restaurant on a light green background"
 cover_caption: "Plan view of the restaurant, with color added to the original drawing."
@@ -22,10 +22,10 @@ gallery:
   - image: /assets/images/restaurant-chair.jpg
     alt: "Dark red paper chair slotted into a table with arched legs"
     caption: "Chair slotted into table. The two-piece paper chair is modeled after a vaulted arch."
-  - image: /assets/images/restaurant-cutlery-drawing.jpg
+  - image: /assets/images/restaurant-cutlery-drawing.svg
     alt: "Line drawing of the fork and knife from the side and from above"
     caption: "Drawing of fork and knife."
-  - image: /assets/images/restaurant-section.jpg
+  - image: /assets/images/restaurant-section.svg
     alt: "Section drawing of the restaurant among trees"
     caption: "Section view, including the surrounding park."
 ---
