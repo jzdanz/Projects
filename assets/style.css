@@ -42,7 +42,7 @@ dt{color:var(--soft);font-size:15px}
 .gallery{align-items:start}.gallery img{border:1px solid var(--line)}
 figcaption{max-width:66ch;color:var(--soft);font-size:15px;margin-top:8px}
 .zoom{display:block;cursor:zoom-in}.cover.tall .zoom{width:fit-content}
-.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(23 21 15/.94)}
+.viewer{width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(23 21 15/.94)}
 .viewer div{width:100%;height:100%;overflow:auto;display:flex;padding:72px 16px 16px}
 .viewer img{width:auto;max-width:100%;height:auto;max-height:100%;margin:auto}
 .viewer.full div{cursor:grab}.viewer.full img{max-width:none;max-height:none;flex:none}

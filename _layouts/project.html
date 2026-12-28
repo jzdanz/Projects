@@ -6,7 +6,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.summary }}</p>
   </header>
-  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><a class="zoom" href="{{ page.cover | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></a>{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}">{% include large.html image=page.cover %}<a class="zoom" href="{{ large | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></a>{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="detail band">
     <dl>
       {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
@@ -18,7 +18,7 @@ layout: default
     <div class="prose">{{ content }}</div>
   </div>
   {% if page.gallery %}<div class="gallery band">
-    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><a class="zoom" href="{{ g.image | relative_url }}"><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+    {% for g in page.gallery %}{% include large.html image=g.image %}<figure{% if g.wide %} class="wide"{% endif %}><a class="zoom" href="{{ large | relative_url }}"><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
   </div>{% endif %}
   {% assign all = site.projects | sort: "order" %}{% assign next = all[0] %}{% assign found = false -%}
   {% for p in all %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor -%}
@@ -33,6 +33,7 @@ layout: default
   // Click an image to see it large. Only the corner button zooms further, to twice that size.
   const box = document.querySelector('.viewer'), pane = box.querySelector('div'), big = box.querySelector('img');
   const zoomer = box.querySelector('.zoomer');
+  let opened = null;
   const setZoom = on => {
     if (on) {
       const w = Math.min(big.clientWidth, big.clientHeight * big.naturalWidth / big.naturalHeight);
@@ -46,7 +47,11 @@ layout: default
   for (const a of document.querySelectorAll('a.zoom')) a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
     e.preventDefault();
-    big.src = a.href; big.alt = a.firstElementChild.alt;
+    // Show the page's own copy at once, then swap in the larger file when it has loaded.
+    const small = a.firstElementChild, full = new Image();
+    big.src = small.currentSrc || small.src; big.alt = small.alt; opened = a;
+    full.onload = () => { if (opened === a) big.src = a.href; };
+    full.src = a.href;
     box.showModal(); setZoom(false);
   });
   zoomer.addEventListener('click', () => setZoom(!box.classList.contains('full')));

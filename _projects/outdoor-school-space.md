@@ -5,7 +5,7 @@ order: 2
 wide: true
 cover: /assets/images/school-model.jpg
 cover_alt: "Site model seen from above, with slatted wooden shelters, benches, planting and dried plants on a clay base"
-cover_caption: "Final site model, made from clay, wooden sticks, dried plants, and ground foam."
+cover_caption: "Plan view of final site model, made from clay, wooden sticks, dried plants, and ground foam."
 date_text: Jan 2026 – May 2026
 skills: [Architecture, Architectural Drawings]
 gallery:
@@ -24,6 +24,10 @@ gallery:
   - image: /assets/images/school-section.jpg
     alt: "Long pencil section through the site with trees and climbing structures"
     caption: "Section view."
+    wide: true
+  - image: /assets/images/school-model-elevated.jpg
+    alt: "Site model seen from a corner above, showing the height of the wooden shelters, benches and dried trees"
+    caption: "Elevated perspective view of final site model."
     wide: true
 ---
 
