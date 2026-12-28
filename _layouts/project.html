@@ -6,7 +6,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.summary }}</p>
   </header>
-  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}">{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><a class="zoom" href="{{ page.cover | relative_url }}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"></a>{% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="detail band">
     <dl>
       {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
@@ -18,9 +18,31 @@ layout: default
     <div class="prose">{{ content }}</div>
   </div>
   {% if page.gallery %}<div class="gallery band">
-    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+    {% for g in page.gallery %}<figure{% if g.wide %} class="wide"{% endif %}><a class="zoom" href="{{ g.image | relative_url }}"><img src="{{ g.image | relative_url }}" alt="{{ g.alt | escape }}" loading="lazy"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>{% endfor %}
   </div>{% endif %}
   {% assign all = site.projects | sort: "order" %}{% assign next = all[0] %}{% assign found = false -%}
   {% for p in all %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor -%}
   {% if next.url != page.url %}<a class="next band" href="{{ next.url | relative_url }}"><span>Next project</span><strong>{{ next.title }}</strong></a>{% endif %}
 </article>
+<dialog class="viewer" aria-label="Enlarged image">
+  <button type="button">Close</button>
+  <div><img src="data:," alt=""></div>
+</dialog>
+<script>
+{
+  // Click an image to see it large; click again to switch between fitted and full size.
+  const box = document.querySelector('.viewer'), big = box.querySelector('img');
+  for (const a of document.querySelectorAll('a.zoom')) a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
+    e.preventDefault();
+    big.src = a.href; big.alt = a.firstElementChild.alt;
+    box.classList.remove('full'); box.showModal();
+  });
+  big.addEventListener('click', e => {
+    const x = e.offsetX / big.clientWidth, y = e.offsetY / big.clientHeight, pane = big.parentElement;
+    if (box.classList.toggle('full')) pane.scrollTo(x * big.clientWidth - pane.clientWidth / 2, y * big.clientHeight - pane.clientHeight / 2);
+  });
+  box.querySelector('button').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target !== big) box.close(); });
+}
+</script>
