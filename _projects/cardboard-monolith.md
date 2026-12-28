@@ -5,7 +5,7 @@ order: 4
 cover: /assets/images/monolith-full-2.jpg
 cover_tall: true   # portrait photo, keep it from filling the screen
 cover_alt: "Six foot cardboard sculpture of stacked cylinders, arches and wedges in an empty studio"
-cover_title: "Full Sized Monolith"
+cover_caption: "Full-size, 6-foot tall, cardboard monolith."
 date_text: Aug 2025 – Oct 2025
 skills: [Woodworking, Modeling]
 gallery:

@@ -5,8 +5,7 @@ order: 1
 wide: true
 cover: /assets/images/restaurant-still-life.jpg
 cover_alt: "Still life of a dark red paper table and split chair with yellow tableware and scattered lentils on warm colored paper"
-cover_title: "Still Life"
-cover_caption: "Depicts the model chair, which split into two parts, the table, flatware, and tableware in a still life environment with Italian lentils and background colors taken from the color palette."
+cover_caption: "Still life of the model chair, table, flatware, and tableware with Italian lentils. The chair sections into two parts, and the background colors come from the project's color palette centered around traditional Italian colors."
 date_text: May 2026 – Jul 2026
 skills: [Architecture, Architectural Drawings, 3D Modeling, Rhino 3D, Modeling]
 gallery:
@@ -33,4 +32,4 @@ gallery:
     caption: "Includes surrounding environment located in a park."
 ---
 
-Explored traditional Italian culture through its cuisine, developing a color pallet and still life's along with models of flatware, tableware, and furniture through precedents of Italian architecture and artists. Culminated with a box that represented a room of the restaurant fitting a general model of the restaurant plus the flatware, tableware, and furniture. Plan, section, and site plan drawings were made using Rhino 3D.
+Explored traditional Italian culture through its cuisine, developing a color palette and still lifes along with models of flatware, tableware, and furniture through precedents of Italian architecture and artists. Culminated with a box that represented a room of the restaurant fitting a general model of the restaurant plus the flatware, tableware, and furniture. Plan, section, and site plan drawings were made using Rhino 3D.

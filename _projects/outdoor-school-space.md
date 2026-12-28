@@ -5,8 +5,7 @@ order: 2
 wide: true
 cover: /assets/images/school-model.jpg
 cover_alt: "Site model seen from above, with slatted wooden shelters, benches, planting and dried plants on a clay base"
-cover_title: "Site Model"
-cover_caption: "Made from clay, wooden sticks, dried plants, and ground foam."
+cover_caption: "Final site model, made from clay, wooden sticks, dried plants, and ground foam."
 date_text: Jan 2026 – May 2026
 skills: [Architecture, Architectural Drawings, Modeling]
 gallery:
@@ -28,4 +27,4 @@ gallery:
     wide: true
 ---
 
-Designed a model with section and plan view drawings representing an outdoor environment for play and learning in. Started with research on the topic, framed a collage around it, and drew line drawings on the site at different scales before elevating the drawing from the paper into preliminary models.
+Designed a model with section and plan view drawings representing an outdoor environment for play and learning. Started with research on the topic, framed a collage around it, and drew line drawings on the site at different scales before elevating the drawing from the paper into preliminary models.

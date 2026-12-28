@@ -5,7 +5,7 @@ layout: default
   <header class="intro band{% unless page.cover %} plain{% endunless %}">
     <h1>{{ page.title }}</h1>
   </header>
-  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"><figcaption><strong>{{ page.cover_title }}</strong>{% if page.cover_caption %} {{ page.cover_caption }}{% endif %}</figcaption></figure>{% endif %}
+  {% if page.cover %}<figure class="cover band{% if page.cover_tall %} tall{% endif %}"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}"><figcaption>{% if page.cover_title %}<strong>{{ page.cover_title }}</strong> {% endif %}{% if page.cover_caption %}{{ page.cover_caption }}{% endif %}</figcaption></figure>{% endif %}
   <div class="detail band">
     <dl>
       {% if page.date_text %}<div><dt>When</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
